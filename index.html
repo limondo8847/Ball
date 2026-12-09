@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>????????</title>
+<title>のぼれ、ボール。</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -11,7 +11,7 @@
   html,body{height:100%;overflow:hidden;background:#a8cfe8}
   canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:crosshair}
 
-  /* ---- ??????? ---- */
+  /* ---- セクション表示 ---- */
   #sectionTitle{position:fixed;top:13%;left:0;right:0;text-align:center;opacity:0;
     transform:translateY(14px);transition:opacity .9s ease,transform .9s ease;pointer-events:none;z-index:4}
   #sectionTitle.show{opacity:1;transform:none}
@@ -19,7 +19,7 @@
     color:#22303e;text-shadow:0 1px 18px rgba(255,255,255,.75)}
   .st-en{margin-top:9px;font:500 10px "Space Grotesk",sans-serif;letter-spacing:.5em;color:rgba(34,48,62,.55)}
 
-  /* ---- ?????? ---- */
+  /* ---- ナレーション ---- */
   #narration{position:fixed;bottom:15%;left:0;right:0;text-align:center;opacity:0;
     transition:opacity .7s ease;pointer-events:none;z-index:4}
   #narration.show{opacity:1}
@@ -27,7 +27,7 @@
   .na-t{margin-top:7px;font:400 clamp(15px,2.4vw,20px)/1.8 "Zen Old Mincho",serif;
     color:#33404f;text-shadow:0 1px 14px rgba(255,255,255,.7);padding:0 24px}
 
-  /* ---- ??? ---- */
+  /* ---- ヒント ---- */
   #hint,#landHint{position:fixed;left:0;right:0;text-align:center;pointer-events:none;z-index:4;
     font:400 13px/1.7 "Zen Old Mincho",serif;color:rgba(40,52,66,.8);
     text-shadow:0 1px 10px rgba(255,255,255,.6);
@@ -37,14 +37,14 @@
   #hint.show,#landHint.show{opacity:1}
   #hint b{color:#1c2836}
 
-  /* ---- ???? ---- */
+  /* ---- トースト ---- */
   #toast{position:fixed;top:64px;left:50%;transform:translate(-50%,-6px);z-index:30;
     padding:9px 22px;background:rgba(34,44,58,.93);color:#f2ecdf;
     font:400 12.5px "Zen Old Mincho",serif;letter-spacing:.12em;border-radius:2px;
     opacity:0;transition:opacity .4s ease,transform .4s ease;pointer-events:none}
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
-  /* ---- ????? ---- */
+  /* ---- 右上ボタン ---- */
   #topbar{position:fixed;top:14px;right:14px;display:flex;gap:8px;z-index:6}
   #topbar button{width:38px;height:38px;padding:0;display:grid;place-items:center;cursor:pointer;
     border:1px solid rgba(35,48,63,.25);background:rgba(255,255,255,.6);color:#35404d;
@@ -55,7 +55,7 @@
   #soundBtn.muted .wv{display:none}
   #soundBtn.muted .mu{display:block}
 
-  /* ---- ?????????? ---- */
+  /* ---- テクスチャ設定パネル ---- */
   #texPanel{position:fixed;top:60px;right:14px;width:272px;padding:16px 16px 14px;z-index:7;
     background:rgba(252,252,250,.97);border:1px solid rgba(40,54,70,.16);
     box-shadow:0 14px 44px rgba(40,60,90,.22);
@@ -88,7 +88,7 @@
   .tp-filebtn:hover{background:#22303e;color:#fbf9f4}
   .tp-note{margin-top:12px;font:400 10.5px/1.75 "Zen Old Mincho",serif;color:#7a8494;text-align:left}
 
-  /* ---- ?????? ---- */
+  /* ---- オーバーレイ ---- */
   .overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
     background:rgba(230,240,248,.55);backdrop-filter:blur(4px);z-index:10;
     transition:opacity .7s ease}
@@ -123,19 +123,19 @@
 
 <div id="sectionTitle"><div class="st-jp"></div><div class="st-en"></div></div>
 <div id="narration"><div class="na-m"></div><div class="na-t"></div></div>
-<div id="hint" class="show">???????? <b>?????</b>???????????</div>
-<div id="landHint">??????????  ??????????</div>
+<div id="hint" class="show">画面を押したまま <b>引っ張って</b>、離してボールを飛ばす</div>
+<div id="landHint">空中発射の残数がない — 岩に触れると回復する</div>
 <div id="toast"></div>
 
 <div id="topbar">
-  <button id="texBtn" title="??????(????? / URL / ???? / ???)">
+  <button id="texBtn" title="岩テクスチャ(プリセット / URL / ファイル / 拡大率)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="5" width="18" height="14"/>
       <circle cx="8.5" cy="10" r="1.6"/>
       <path d="M3 16.5l5-4 4 3 4-5 5 6"/>
     </svg>
   </button>
-  <button id="soundBtn" title="???? (M)">
+  <button id="soundBtn" title="音の切替 (M)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
       <path d="M4 9v6h4l5 4V5L8 9H4z"/>
       <path class="wv" d="M16 9.5a3.5 3.5 0 010 5"/>
@@ -143,7 +143,7 @@
       <line class="mu" x1="16" y1="9" x2="21" y2="15"/><line class="mu" x1="21" y1="9" x2="16" y2="15"/>
     </svg>
   </button>
-  <button id="resetBtn" title="???? (R)">
+  <button id="resetBtn" title="最初から (R)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20 12a8 8 0 11-2.34-5.66"/><path d="M20 3.5V9h-5.5"/>
     </svg>
@@ -152,33 +152,33 @@
 <input type="file" id="texFile" accept="image/*" hidden>
 
 <div id="texPanel">
-  <div class="tp-head">??????</div>
+  <div class="tp-head">岩テクスチャ</div>
   <div class="tp-presets" id="tpPresets"></div>
-  <div class="tp-sc-head"><span>?????</span><b id="tpScaleVal">100%</b></div>
+  <div class="tp-sc-head"><span>岩の拡大率</span><b id="tpScaleVal">100%</b></div>
   <input id="tpScale" type="range" min="50" max="300" step="5" value="100">
   <div class="tp-urlrow">
-    <input id="texUrl" type="text" placeholder="??URL(https://)" spellcheck="false" autocomplete="off">
-    <button id="texUrlBtn">??</button>
+    <input id="texUrl" type="text" placeholder="画像URL(https://…)" spellcheck="false" autocomplete="off">
+    <button id="texUrlBtn">適用</button>
   </div>
-  <button id="texFileOpen" class="tp-filebtn">?????????</button>
-  <p class="tp-note">???????????(Imgur ? ??URL ? ??????????????)???????URL???????OK????????????????????????????????(?????)?????????</p>
+  <button id="texFileOpen" class="tp-filebtn">画像ファイルを選ぶ…</button>
+  <p class="tp-note">既定は大理岩テクスチャ(Imgur → 予備URL → 内蔵の順で自動フォールバック)。他サイトの直URL画像も貼り付けOK。別タブの画像をこの画面へドラッグしても適用できます。シームレス(タイル可能)な画像がおすすめ。</p>
 </div>
 
 <div id="intro" class="overlay">
   <div class="panel">
-    <p class="en">A BALL, A MOUNTAIN, AND PATIENCE  700 M</p>
-    <h1>????????</h1>
+    <p class="en">A BALL, A MOUNTAIN, AND PATIENCE — 700 M</p>
+    <h1>のぼれ、ボール。</h1>
     <div class="rule"></div>
     <ul>
-      <li><b>??</b>???????????????????<i>?</i>?????(??????????)</li>
-      <li><b>??</b>???????????????????</li>
-      <li><b>??</b>?????????????????<b>3?</b>??(????????)</li>
-      <li><b>??</b>???????<b>???????????</b>???????????????</li>
-      <li><b>??</b>??????????????</li>
+      <li><b>引く</b>画面をどこでも押して、飛ばしたい方向と<i>逆</i>へ引き絞る(時間はゆるやかになる)</li>
+      <li><b>離す</b>ボールが飛ぶ。強く引くほど、高く遠くへ</li>
+      <li><b>発射</b>岩に触れていれば何度でも。空中でも<b>3回</b>まで(岩に触れると回復)</li>
+      <li><b>苛酷</b>ハードモードは<b>空中発射が一切できない</b>。落ちたら、這って戻るしかない</li>
+      <li><b>道筋</b>頂は二つある。片方は、偽物だ</li>
     </ul>
     <div class="btns">
-      <button id="startBtn">???</button>
-      <button id="hardBtn" class="hard">?????????</button>
+      <button id="startBtn">登　る</button>
+      <button id="hardBtn" class="hard">ハードモードで登る</button>
     </div>
     <p class="foot">R : RETRY&nbsp;&nbsp;/&nbsp;&nbsp;M : SOUND&nbsp;&nbsp;/&nbsp;&nbsp;ESC : CANCEL</p>
   </div>
@@ -186,22 +186,22 @@
 
 <div id="clear" class="overlay hide">
   <div class="panel">
-    <p class="en">THE TRUE SUMMIT  700 m</p>
-    <h1>????????</h1>
+    <p class="en">THE TRUE SUMMIT — 700 m</p>
+    <h1>真の頂に立った。</h1>
     <div class="stats">
       <div><span>TIME</span><b id="stTime">0:00</b></div>
       <div><span>LAUNCHES</span><b id="stLaunch">0</b></div>
       <div><span>FALLS</span><b id="stFall">0</b></div>
     </div>
     <p class="mode" id="clearMode"></p>
-    <p class="quote">???????????????<br>?????????????</p>
-    <div class="btns"><button id="againBtn">??????</button></div>
+    <p class="quote">登り終えた山は、もう動かない。<br>動き続けるのは、君の方だ。</p>
+    <div class="btns"><button id="againBtn">もう一度登る</button></div>
   </div>
 </div>
 
 <script>
 (()=>{ 'use strict';
-/* ================= ?? ================= */
+/* ================= 基盤 ================= */
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,ZOOM=1;
 function resize(){
@@ -225,7 +225,7 @@ const mix=(a,b,t)=>[lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]
 const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
 const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
-/* ================= ?????? ================= */
+/* ================= ワールド定数 ================= */
 const PXM=12, MIDX=800, MIDY=2450, BIG=10000, TOTAL_M=710;
 const GRAV=2300, R=15, REST=.42, STEP=1/240, MAXV=3400;
 const DRAG_MAX=260, V_MIN=150, V_MAX=1500;
@@ -238,7 +238,7 @@ const SKY=[
 const ROCK='#b39d83';
 const INK='rgba(32,45,60,', INKS='#203040';
 
-/* ================= ?????? ================= */
+/* ================= 岩テクスチャ ================= */
 const USER_TEX_URLS=[
   'https://i.imgur.com/b4G5ncL_d.webp',
   'https://i.imgur.com/b4G5ncL.webp',
@@ -305,11 +305,11 @@ function resetScaleUI(){
 }
 const texDefault=makeRockTexture(512,{base:[185,162,133],cells:5,strata:9,cracks:true,seed:11});
 const PRESETS=[
-  {name:'??',cs:1,bs:.75,tex:texDefault},
-  {name:'???',cs:1.7,bs:1.2,tex:makeRockTexture(256,{base:[152,149,144],cells:12,strata:0,cracks:false,seed:23})},
-  {name:'??',cs:1.3,bs:.95,tex:makeRockTexture(256,{base:[198,168,124],cells:3,strata:13,cracks:true,seed:41})},
-  {name:'??',cs:1.3,bs:.95,tex:makeRockTexture(256,{base:[172,104,72],cells:4,strata:8,cracks:true,seed:59})},
-  {name:'??',cs:1.3,bs:.95,tex:makeRockTexture(256,{base:[128,142,102],cells:5,strata:4,cracks:true,seed:83})},
+  {name:'標準',cs:1,bs:.75,tex:texDefault},
+  {name:'花崗岩',cs:1.7,bs:1.2,tex:makeRockTexture(256,{base:[152,149,144],cells:12,strata:0,cracks:false,seed:23})},
+  {name:'砂岩',cs:1.3,bs:.95,tex:makeRockTexture(256,{base:[198,168,124],cells:3,strata:13,cracks:true,seed:41})},
+  {name:'赤岩',cs:1.3,bs:.95,tex:makeRockTexture(256,{base:[172,104,72],cells:4,strata:8,cracks:true,seed:59})},
+  {name:'苔岩',cs:1.3,bs:.95,tex:makeRockTexture(256,{base:[128,142,102],cells:5,strata:4,cracks:true,seed:83})},
 ];
 let curTex=null, patCliff=null, patBlock=null;
 function applyTexture(c,cs,bs){
@@ -320,7 +320,7 @@ function applyTexture(c,cs,bs){
 }
 applyTexture(texDefault,1,.75);
 
-/* ================= ?????(700m??13?????) ================= */
+/* ================= 地形データ(700m・全13セクション) ================= */
 const G=(pts,grassCol)=>({kind:'ground',pts,grassCol});
 const P=pts=>({kind:'block',pts});
 function S(x,y,w,h,tilt=0){
@@ -330,9 +330,9 @@ function S(x,y,w,h,tilt=0){
   return{kind:'block',pts:p};
 }
 const polys=[
-  /* 0: ????? */
+  /* 0: 谷底の地面 */
   G([[-60,4460],[150,4510],[350,4580],[560,4620],[800,4630],[1020,4570],[1200,4510],[1380,4460],[1660,4470]],'#6faf5a'),
-  /* 1: ?? */
+  /* 1: 左壁 */
   G([[-60,4460],[-60,4260],[60,4230],[110,4160],[10,4110],[-60,4080],
      [-60,3930],[100,3890],[150,3820],[40,3770],[-60,3740],
      [-60,3560],[120,3530],[175,3500],
@@ -341,7 +341,7 @@ const polys=[
      [-60,2700],[100,2670],[60,2620],[-60,2580],
      [-60,2350],[90,2320],[120,2260],[-60,2220],[-60,2050],[100,2020],[140,1960],[-60,1920],[-60,1700],
      [-60,1000],[120,980],[180,920],[90,880],[-60,850],[-60,600],[140,580],[200,520],[120,470],[-60,440]]),
-  /* 2: ?? */
+  /* 2: 右壁 */
   G([[1660,4470],[1660,4320],[1520,4290],[1470,4230],[1560,4180],[1660,4150],
      [1660,4020],[1500,3990],[1440,3920],[1530,3870],[1660,3840],
      [1660,3700],[1480,3660],[1420,3600],[1500,3540],[1660,3510],
@@ -354,13 +354,13 @@ const polys=[
      [1660,1700],[1450,1690],[1400,1640],[1660,1620],
      [1660,1200],[1500,1180],[1450,1120],[1560,1070],[1660,1050],
      [1660,800],[1480,790],[1430,730],[1520,690],[1650,670],[1650,430]]),
-  /* 3: ????????(?????) */
+  /* 3: 枯れ木の尾根・左(峡谷で分断) */
   G([[120,3530],[175,3500],[300,3460],[430,3470],[560,3400],[700,3420]],'#93a86a'),
-  /* 4: ???????? */
+  /* 4: 枯れ木の尾根・右 */
   G([[960,3360],[1080,3280],[1200,3310],[1330,3230],[1450,3260],[1660,3190]],'#93a86a'),
-  /* 5: ???? */
+  /* 5: 偽頂の山 */
   P([[300,500],[450,470],[600,500],[750,560],[900,520],[1050,430],[1200,390],[1350,400],[1500,440],[1500,880],[300,880]]),
-  /* ?????????? */
+  /* 回廊〜雲の梯子の足場 */
   S(600,4120,210,36,-.06), S(950,4030,190,36,.08), S(830,3940,150,30,.02),
   S(830,3690,110,26,0),
   S(1150,3120,150,32,.10), S(800,3040,150,32,-.08),
@@ -371,12 +371,12 @@ const polys=[
   S(1150,1780,140,28,-.06), S(850,1700,140,28,.06),
   S(300,1540,130,26,0), S(620,1460,130,26,-.08), S(950,1390,130,26,.08),
   S(1250,1320,130,26,0), S(700,1170,120,26,.06), S(420,1100,120,26,0), S(700,1030,120,26,-.06),
-  /* ---- ?????:??????? ---- */
-  /* ?. ????? */
+  /* ---- 偽頂から上:雲上の新ルート ---- */
+  /* 七. 高みの平原 */
   S(1450,300,110,26,.05),
   S(1250,190,100,24,-.06),
   P([[380,150],[560,70],[800,50],[1000,100],[1080,200],[1080,280],[380,280]]),
-  /* ?. ???? */
+  /* 八. 雲海の道 */
   S(200,60,110,26,.05),
   S(450,-40,110,26,-.06),
   S(700,-140,110,26,.05),
@@ -384,7 +384,7 @@ const polys=[
   S(1200,-340,110,26,.05),
   S(1450,-450,110,26,-.05),
   P([[1100,-700],[1350,-620],[1600,-680],[1600,-480],[1100,-480]]),
-  /* ?. ????? */
+  /* 九. 大空の稜線 */
   S(1150,-750,110,26,.06),
   S(900,-850,110,26,-.06),
   S(650,-950,110,26,.05),
@@ -392,7 +392,7 @@ const polys=[
   S(650,-1150,110,26,.05),
   S(880,-1250,110,26,-.06),
   P([[950,-1420],[1200,-1340],[1450,-1380],[1600,-1310],[1600,-1200],[950,-1200]]),
-  /* ?. ???? */
+  /* 十. 風の階段 */
   S(750,-1420,100,24,.05),
   S(500,-1510,100,24,-.05),
   S(750,-1600,100,24,.06),
@@ -400,19 +400,19 @@ const polys=[
   S(1250,-1780,100,24,.05),
   S(1000,-1870,100,24,-.05),
   P([[60,-2120],[280,-2050],[520,-2090],[700,-1990],[700,-1820],[60,-1820]]),
-  /* ??. ???? */
+  /* 十一. 最後の壁 */
   S(900,-2130,100,24,.07),
   S(1150,-2250,100,24,-.07),
   S(900,-2370,100,24,.07),
   S(650,-2490,100,24,-.07),
-  /* ??. ?????? */
+  /* 十二. 真・頂への道 */
   S(1250,-2990,130,26,0),
   S(1500,-3110,110,26,-.05),
   S(1250,-3220,100,24,.06),
   S(850,-3215,100,24,.03),
   S(500,-3350,100,24,-.05),
   S(220,-3450,100,24,.06),
-  /* ??? */
+  /* 真の頂 */
   P([[700,-3550],[900,-3690],[1100,-3750],[1300,-3690],[1500,-3610],[1500,-3250],[700,-3250]])
 ];
 const RIDGE_PIS=[3,4];
@@ -430,13 +430,13 @@ for(const p of polys){
   for(let i=0;i<a.length-1;i++)segs.push({ax:a[i][0],ay:a[i][1],bx:a[i+1][0],by:a[i+1][1]});
   if(p.kind==='block'){const n=a.length;segs.push({ax:a[n-1][0],ay:a[n-1][1],bx:a[0][0],by:a[0][1]})}
 }
-/* ?????(??????) */
+/* 峡谷の内壁(上段のみ衝突) */
 segs.push({ax:700,ay:3420,bx:700,by:3800});
 segs.push({ax:960,ay:3360,bx:960,by:3800});
-/* ---- ?????:????????????? ----
-   ?????(y?440)?????????????????????????
-   ????????????????????????????? x=-60 / 1660 ?????
-   ??????????????????? */
+/* ---- 見えない壁:偽頂より上の区間の左右境界 ----
+   実壁は偽頂(y≈440)で途切れるため、その上はどこまでも横に脱落できた。
+   描画も予測軌道にも現れない衝突のみの壁を、谷側の実壁と同じ x=-60 / 1660 ラインに、
+   実壁の上端から真の頂より上まで立てる。 */
 const invisWalls=[
   {ax:-60,ay:-4050,bx:-60,by:445},
   {ax:1660,ay:-4050,bx:1660,by:435}
@@ -478,27 +478,27 @@ const snowPath2=[[900,-3690],[1100,-3750],[1300,-3690]];
 const SNOW='#fbfdff';
 
 const SECTIONS=[
-  {y:4650,jp:'?. ??',en:'THE BOTTOM',num:'I'},
-  {y:4150,jp:'?. ????',en:'THE CORRIDOR',num:'II'},
-  {y:3550,jp:'?. ??????',en:'THE DEAD-TREE RIDGE',num:'III'},
-  {y:2900,jp:'?. ????',en:'THE WINDY LEDGE',num:'IV'},
-  {y:2250,jp:'?. ?????',en:'THE DAWN WALL',num:'V'},
-  {y:1600,jp:'?. ????',en:'THE CLOUD LADDER',num:'VI'},
-  {y:950,jp:'?. ????',en:'THE FALSE SUMMIT',num:'VII'},
-  {y:100,jp:'?. ?????',en:'THE HIGH PLATEAU',num:'VIII'},
-  {y:-550,jp:'?. ????',en:'THE SEA OF CLOUDS',num:'IX'},
-  {y:-1200,jp:'?. ?????',en:'THE OPEN-SKY RIDGE',num:'X'},
-  {y:-1900,jp:'?. ????',en:'THE STAIRWAY OF WIND',num:'XI'},
-  {y:-2650,jp:'??. ????',en:'THE LAST WALL',num:'XII'},
-  {y:-3300,jp:'??. ???',en:'THE TRUE SUMMIT',num:'XIII'}
+  {y:4650,jp:'〇. 谷底',en:'THE BOTTOM',num:'I'},
+  {y:4150,jp:'一. 岩の回廊',en:'THE CORRIDOR',num:'II'},
+  {y:3550,jp:'二. 枯れ木の尾根',en:'THE DEAD-TREE RIDGE',num:'III'},
+  {y:2900,jp:'三. 風の稜線',en:'THE WINDY LEDGE',num:'IV'},
+  {y:2250,jp:'四. 夜明けの壁',en:'THE DAWN WALL',num:'V'},
+  {y:1600,jp:'五. 雲の梯子',en:'THE CLOUD LADDER',num:'VI'},
+  {y:950,jp:'六. 偽りの頂',en:'THE FALSE SUMMIT',num:'VII'},
+  {y:100,jp:'七. 高みの平原',en:'THE HIGH PLATEAU',num:'VIII'},
+  {y:-550,jp:'八. 雲海の道',en:'THE SEA OF CLOUDS',num:'IX'},
+  {y:-1200,jp:'九. 大空の稜線',en:'THE OPEN-SKY RIDGE',num:'X'},
+  {y:-1900,jp:'十. 風の階段',en:'THE STAIRWAY OF WIND',num:'XI'},
+  {y:-2650,jp:'十一. 最後の壁',en:'THE LAST WALL',num:'XII'},
+  {y:-3300,jp:'十二. 真・頂',en:'THE TRUE SUMMIT',num:'XIII'}
 ];
 const QUOTES={
-  small:['??????????????????????????','????????????????????????','??????????????????'],
-  mid:['??????????????????????','???????????????????????','?????????????????????????????','?????????????????????'],
-  big:['?????????????????????','??????????????????????????','????????????????????????????','????????????????????????']
+  small:['その高さは、ポケットからこぼれた小銭のようなものだ。','焦るな。山は逃げない。逃げるのはいつも君の方だ。','落ちたぶんだけ、空の色を覚えてきた。'],
+  mid:['同じ場所を二度登る。人間はそれを登山と呼ぶ。','落ちるのは重力のせいではない。飛んだのが君だ。','ここまで戻る道を、君はもう知っている。それが唯一の救いだ。','偽りの頂で歇んだ人間を、山は覚えていない。'],
+  big:['失ったのは高さだけだ。……と思いたい夜もある。','長い落下には、長い考える時間がついてくる。おまけだ。','ゼロに戻ったわけじゃない。ゼロを、もう一度知っただけだ。','七百メートルの山を、一段ずつ数えて登るしかない。']
 };
 
-/* ================= ?? ================= */
+/* ================= 状態 ================= */
 const ball={x:640,y:4595,vx:0,vy:0,angle:0,spin:0};
 const cam={x:640,y:4520};
 let state='intro', drag=null, timeScale=1, contactTimer=1, apexY=1e9;
@@ -513,7 +513,7 @@ try{best=+(localStorage.getItem('nobre_best')||0)}catch(e){}
 const canLaunch=()=>contactTimer<.1||(!hardMode&&airJumps>0);
 const heightM=()=>Math.max(0,(4650-ball.y)/PXM);
 
-/* ================= ? ================= */
+/* ================= 音 ================= */
 const snd={ac:null,master:null,windG:null,on:true,
   init(){ if(this.ac)return;
     const A=window.AudioContext||window.webkitAudioContext; if(!A)return;
@@ -553,7 +553,7 @@ const snd={ac:null,master:null,windG:null,on:true,
   toggle(){ this.on=!this.on; if(this.master)this.master.gain.value=this.on?.75:0; }
 };
 
-/* ================= ?? ================= */
+/* ================= 物理 ================= */
 let physAcc=0;
 function collideSeg(s,silent){
   const dx=s.bx-s.ax, dy=s.by-s.ay, l2=dx*dx+dy*dy||1e-9;
@@ -609,8 +609,8 @@ function physStep(dt){
   let touch=false;
   for(let i=0;i<segs.length;i++)if(collideSeg(segs[i]))touch=true;
   for(let i=0;i<circles.length;i++)if(collideCircle(circles[i]))touch=true;
-  /* ?????:??????????
-     touch ?????? ? ?????????????????????? */
+  /* 見えない壁:位置の押し戻しのみ。
+     touch には数えない → 着地扱いにならず、空中発射の残数も回復しない */
   for(let i=0;i<invisWalls.length;i++)collideSeg(invisWalls[i],true);
   if(!touch){
     const prev=contactTimer; contactTimer+=dt;
@@ -645,11 +645,11 @@ function onLand(){
   apexY=ball.y;
 }
 
-/* ================= ?? ================= */
+/* ================= 演出 ================= */
 function narrate(drop){
   const pool=drop>100?QUOTES.big:drop>45?QUOTES.mid:QUOTES.small;
   const q=pool[(Math.random()*pool.length)|0];
-  naM.textContent='? '+Math.round(drop)+' m';
+  naM.textContent='− '+Math.round(drop)+' m';
   naT.textContent=q;
   narration.classList.add('show');
   clearTimeout(naTimer); naTimer=setTimeout(()=>narration.classList.remove('show'),4400);
@@ -693,7 +693,7 @@ function updateFX(dt){
   else if(trail.length)trail.shift();
 }
 
-/* ================= ?? ================= */
+/* ================= 入力 ================= */
 function launchVec(){
   if(!drag)return null;
   const dx=drag.sx-drag.cx, dy=drag.sy-drag.cy, L=Math.hypot(dx,dy);
@@ -728,7 +728,7 @@ addEventListener('keydown',e=>{
   if(e.key==='m'||e.key==='M')toggleSound();
 });
 
-/* ---- ?????:???? / ???? ---- */
+/* ---- テクスチャ:トースト / 読み込み ---- */
 const toastEl=document.getElementById('toast'); let toastTimer=0;
 function toast(msg){
   toastEl.textContent=msg; toastEl.classList.add('show');
@@ -750,29 +750,29 @@ function applyPhoto(img){
 function loadTextureFile(file){
   if(!file)return;
   if(!file.type||!file.type.startsWith('image/')){
-    toast('??????(jpg / png ??)?????????'); return;
+    toast('画像ファイル(jpg / png など)を指定してください'); return;
   }
   const url=URL.createObjectURL(file), img=new Image();
   img.onload=()=>{
     applyPhoto(img);
     URL.revokeObjectURL(url);
-    toast('????????????(????????????)');
+    toast('岩テクスチャを差し替えた(シームレス画像がおすすめ)');
   };
-  img.onerror=()=>{ URL.revokeObjectURL(url); toast('???????????????'); };
+  img.onerror=()=>{ URL.revokeObjectURL(url); toast('そのファイルは読み込めなかった'); };
   img.src=url;
 }
 function loadTextureURL(raw){
   const url=(raw||'').trim();
-  if(!url){ toast('??URL?????????'); return; }
-  if(!/^(https?:|data:)/i.test(url)){ toast('http(s):// ??????URL????????'); return; }
-  toast('?????');
+  if(!url){ toast('画像URLを入力してください'); return; }
+  if(!/^(https?:|data:)/i.test(url)){ toast('http(s):// で始まる画像URLを入れてください'); return; }
+  toast('読み込み中…');
   const img=new Image();
   img.referrerPolicy='no-referrer';
-  img.onload=()=>{ applyPhoto(img); toast('????????????'); };
-  img.onerror=()=>{ toast('????????  ????????????URL??????'); };
+  img.onload=()=>{ applyPhoto(img); toast('外部テクスチャを適用した'); };
+  img.onerror=()=>{ toast('読み込めなかった — ホットリンク拒否か、画像URLでない可能性'); };
   img.src=url;
 }
-/* ---- ?????????? ---- */
+/* ---- テクスチャ設定パネル ---- */
 const texPanel=document.getElementById('texPanel'),
       texBtn=document.getElementById('texBtn'),
       texUrl=document.getElementById('texUrl'),
@@ -797,7 +797,7 @@ document.addEventListener('pointerdown',e=>{
     b.appendChild(pc); b.appendChild(lb);
     b.addEventListener('click',()=>{
       applyTexture(p.tex,p.cs,p.bs);
-      toast('??:?'+p.name+'?');
+      toast('岩肌:「'+p.name+'」');
     });
     wrap.appendChild(b);
   }
@@ -832,10 +832,10 @@ function addMarblePreset(){
   const wrap=document.getElementById('tpPresets');
   if(!wrap)return;
   const b=document.createElement('button'); b.className='tp-sw'; b.type='button';
-  b.title='???????(?????)';
+  b.title='提供テクスチャ(大理岩の崖)';
   const pc=document.createElement('canvas'); pc.width=pc.height=44;
   pc.getContext('2d').drawImage(src,0,0,44,44);
-  const lb=document.createElement('span'); lb.textContent='???';
+  const lb=document.createElement('span'); lb.textContent='大理岩';
   b.appendChild(pc); b.appendChild(lb);
   b.addEventListener('click',()=>applyTexture(src,cs,bs));
   wrap.insertBefore(b,wrap.firstChild);
@@ -847,20 +847,20 @@ function addMarblePreset(){
   img.onload=()=>{
     applyPhoto(img);
     addMarblePreset();
-    toast('?????????????');
+    toast('大理岩テクスチャを適用した');
   };
   img.onerror=()=>{
     i++;
     if(i<USER_TEX_URLS.length){
       img.src=USER_TEX_URLS[i];
     }else{
-      toast('?????????????  ???????????');
+      toast('既定テクスチャを取得できず — 内蔵テクスチャを使用中');
     }
   };
   img.src=USER_TEX_URLS[0];
 })();
 
-/* ================= ??(????) ================= */
+/* ================= 背景(事前生成) ================= */
 function makeFar(base,amp,seed){
   const rnd=mulberry(seed),pts=[],k1=.004+rnd()*.002,k2=.011+rnd()*.006,
     p1=rnd()*9,p2=rnd()*9;
@@ -874,7 +874,7 @@ const clouds=[]; {const rc=mulberry(31);
     for(let j=0;j<n;j++)parts.push({dx:(rc()-.5)*170,dy:(rc()-.5)*44,rx:40+rc()*72,ry:12+rc()*17});
     clouds.push({x:-200+rc()*2000,y:-4300+rc()*6400,s:.6+rc()*.9,drift:4+rc()*10,parts});}}
 
-/* ================= ?? ================= */
+/* ================= 描画 ================= */
 function beginLayer(p,withZoom){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.translate(W/2,H/2);
@@ -918,18 +918,18 @@ function drawFlag(x,y,h,t,col,big){
 }
 function render(t){
   const hr=clamp((4650-ball.y)/8500,0,1), sky=skyAt(hr);
-  /* --- ? --- */
+  /* --- 空 --- */
   ctx.setTransform(DPR,0,0,DPR,0,0);
   const g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,rgb(sky.top)); g.addColorStop(1,rgb(sky.bot));
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  /* --- ?? --- */
+  /* --- 太陽 --- */
   beginLayer(.1,false);
   ctx.fillStyle='rgba(255,246,214,.12)'; ctx.beginPath(); ctx.arc(1300,2050,190,0,TAU); ctx.fill();
   ctx.fillStyle='rgba(255,246,214,.2)'; ctx.beginPath(); ctx.arc(1300,2050,115,0,TAU); ctx.fill();
   ctx.fillStyle='#fff6d8'; ctx.beginPath(); ctx.arc(1300,2050,52,0,TAU); ctx.fill();
   ctx.fillStyle='#fffdf2'; ctx.beginPath(); ctx.arc(1300,2050,38,0,TAU); ctx.fill();
-  /* --- ?????? --- */
+  /* --- 遠景の山並み --- */
   const cA=mix(sky.bot,[104,144,188],.34), cB=mix(sky.bot,[84,124,170],.5);
   for(const[L,col]of[[farA,cA],[farB,cB]]){
     beginLayer(L.p,false);
@@ -938,7 +938,7 @@ function render(t){
     ctx.lineTo(2600,BIG); ctx.lineTo(-800,BIG); ctx.closePath();
     ctx.fillStyle=rgb(col); ctx.fill();
   }
-  /* --- ? --- */
+  /* --- 雲 --- */
   beginLayer(.82,true);
   ctx.fillStyle='#ffffff';
   for(const c of clouds){
@@ -948,7 +948,7 @@ function render(t){
     ctx.fill();
   }
   ctx.globalAlpha=1;
-  /* --- ???? --- */
+  /* --- 谷の朝霧 --- */
   beginLayer(.92,true);
   ctx.fillStyle='#ffffff';
   ctx.globalAlpha=.1+.03*Math.sin(t*.4);
@@ -957,7 +957,7 @@ function render(t){
   ctx.fillRect(cam.x-1600,4080,3200,70);
   ctx.globalAlpha=1;
 
-  /* --- ???? --- */
+  /* --- ワールド --- */
   beginWorld();
   const hazeCol=mix(sky.bot,[178,172,160],.4);
   const veilNear=ctx.createLinearGradient(0,cam.y-800,0,cam.y+800);
@@ -985,7 +985,7 @@ function render(t){
       ctx.beginPath(); ctx.moveTo(e.ax,e.ay); ctx.lineTo(e.bx,e.by); ctx.stroke();
     }
   }
-  /* ??????? */
+  /* 峡谷の内壁の縁 */
   ctx.lineWidth=2.4;
   ctx.strokeStyle='rgba(250,238,212,.5)';
   ctx.beginPath(); ctx.moveTo(700,3420); ctx.lineTo(700,3800); ctx.stroke();
@@ -1001,14 +1001,14 @@ function render(t){
     ctx.strokeStyle='rgba(250,238,212,.72)'; ctx.lineWidth=2.6;
     ctx.beginPath(); ctx.arc(c.x,c.y,c.r-1.3,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
   }
-  // ?(??????)
+  // 雪(偽頂と真の頂)
   for(const sp of [snowPath,snowPath2]){
     ctx.beginPath(); ctx.moveTo(sp[0][0],sp[0][1]);
     for(let i=1;i<sp.length;i++)ctx.lineTo(sp[i][0],sp[i][1]);
     ctx.strokeStyle=SNOW; ctx.lineWidth=11; ctx.lineCap='round'; ctx.globalAlpha=.95; ctx.stroke();
   }
   ctx.globalAlpha=1;
-  // ?
+  // 草
   for(const tf of tufts){
     const sw=Math.sin(t*1.8+tf.ph)*2;
     ctx.strokeStyle=tf.col; ctx.lineWidth=1.4; ctx.lineCap='round';
@@ -1018,7 +1018,7 @@ function render(t){
     ctx.moveTo(tf.x+4,tf.y); ctx.lineTo(tf.x+6+sw,tf.y-7);
     ctx.stroke();
   }
-  // ???
+  // 枯れ木
   for(const[tx,ty,s,sd]of trees){
     const d=Math.hypot(tx-cam.x,ty-cam.y);
     ctx.globalAlpha=clamp(1-(d-500)/1400,.45,1);
@@ -1027,13 +1027,13 @@ function render(t){
   }
   for(const f of flags)drawFlag(f.x,f.y,f.h,t,'#e0803f',!!f.big);
   drawFlag(FLAG.x,FLAG.y,FLAG.h,t*(state==='clearing'?2:1),'#e0803f',true);
-  // ????
+  // トレース
   if(trail.length>1){
     ctx.beginPath(); ctx.moveTo(trail[0].x,trail[0].y);
     for(let i=1;i<trail.length;i++)ctx.lineTo(trail[i].x,trail[i].y);
     ctx.strokeStyle='rgba(45,60,80,.3)'; ctx.lineWidth=2.5; ctx.stroke();
   }
-  // ??????
+  // パーティクル
   for(const p of particles){
     const a=clamp(p.life/p.max,0,1);
     if(p.t==='dust'){ctx.fillStyle=`rgba(150,128,100,${a*.85})`;
@@ -1049,7 +1049,7 @@ function render(t){
     ctx.strokeStyle=`rgba(${r.col},${clamp(r.life/r.max,0,1)*.55})`;
     ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(r.x,r.y,r.r,0,TAU); ctx.stroke();
   }
-  // ??????
+  // ドラッグ表現
   if(drag&&state==='play'){
     const lv=launchVec();
     if(lv){
@@ -1072,7 +1072,7 @@ function render(t){
         :(lv.pow>.72?'#c26a2b':'rgba(30,42,58,.9)');
       ctx.lineWidth=3;
       ctx.beginPath(); ctx.arc(ball.x,ball.y,R+13,-Math.PI/2,-Math.PI/2+lv.pow*TAU); ctx.stroke();
-      // ????(????????????)
+      // 予測軌道(見えない壁は貫通して表示)
       let px=ball.x,py=ball.y,pvx=lv.vx,pvy=lv.vy; const pdt=1/60; const pts=[];
       for(let i=0;i<30;i++){
         pvy+=GRAV*pdt; px+=pvx*pdt; py+=pvy*pdt;
@@ -1098,7 +1098,7 @@ function render(t){
       });
     }
   }
-  // ???:??????? / ??:??????(??????????)
+  // 接地中:発射可能リング / 空中:残数のドット(ハードモードは無表示)
   if(state==='play'&&contactTimer<.1){
     ctx.strokeStyle=INK+(.32+.14*Math.sin(t*6))+')';
     ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(ball.x,ball.y,R+7,0,TAU); ctx.stroke();
@@ -1113,7 +1113,7 @@ function render(t){
       else{ ctx.strokeStyle='rgba(30,42,58,.4)'; ctx.lineWidth=1.3; ctx.stroke(); }
     }
   }
-  // ???
+  // ボール
   ctx.save(); ctx.translate(ball.x,ball.y); ctx.rotate(ball.angle);
   ctx.fillStyle='#fbf8ef'; ctx.beginPath(); ctx.arc(0,0,R,0,TAU); ctx.fill();
   ctx.strokeStyle='#2c2c34'; ctx.lineWidth=2.6; ctx.stroke();
@@ -1161,7 +1161,7 @@ function drawHUD(){
   ctx.closePath(); ctx.fill();
   ctx.textAlign='left';
   ctx.fillStyle='rgba(70,85,100,.95)'; ctx.font=`400 11px ${F_JP}`;
-  ctx.fillText('???',22,30);
+  ctx.fillText('高　度',22,30);
   const numStr=String(Math.round(cm));
   ctx.fillStyle='#1e2c3a'; ctx.font=`700 33px ${F_EN}`;
   ctx.fillText(numStr,22,58);
@@ -1169,25 +1169,25 @@ function drawHUD(){
   ctx.fillStyle='rgba(70,85,100,.95)'; ctx.font=`700 13px ${F_EN}`;
   ctx.fillText('m',22+wNum+5,64);
   ctx.font=`400 11.5px ${F_JP}`; ctx.fillStyle='rgba(60,74,88,.9)';
-  ctx.fillText('?? '+Math.round(Math.min(best,701))+' m',22,82);
+  ctx.fillText('最高 '+Math.round(Math.min(best,701))+' m',22,82);
   if(state==='play'){
     const e=(performance.now()-stats.start)/1000;
-    ctx.fillText('?? '+fmt(e),22,101);
+    ctx.fillText('所要 '+fmt(e),22,101);
   }else if(state==='clearing'||state==='clear'){
-    ctx.fillText('?? '+fmt(stats.time),22,101);
+    ctx.fillText('所要 '+fmt(stats.time),22,101);
   }
   if(hardMode){
     ctx.font=`400 11.5px ${F_JP}`; ctx.fillStyle='rgba(194,106,43,.95)';
-    ctx.fillText('??????(??????)',22,120);
+    ctx.fillText('ハードモード(空中発射なし)',22,120);
   }else if(state==='play'&&contactTimer>=.1){
     ctx.font=`400 11.5px ${F_JP}`;
     ctx.fillStyle=airJumps>0?'rgba(60,74,88,.9)':'rgba(194,106,43,.95)';
-    ctx.fillText('???? W'+airJumps,22,120);
+    ctx.fillText('空中発射 ×'+airJumps,22,120);
   }
 }
 function fmt(s){const m=s/60|0;return m+':'+String(s%60|0).padStart(2,'0')}
 
-/* ================= ????? / ??? ================= */
+/* ================= セクション / クリア ================= */
 const stEl=document.getElementById('sectionTitle'),
       stJp=stEl.querySelector('.st-jp'), stEn=stEl.querySelector('.st-en'),
       narration=document.getElementById('narration'),
@@ -1213,7 +1213,7 @@ function startClear(){
     document.getElementById('stTime').textContent=fmt(stats.time);
     document.getElementById('stLaunch').textContent=stats.launches;
     document.getElementById('stFall').textContent=stats.falls;
-    document.getElementById('clearMode').textContent=hardMode?' HARD MODE ':' NORMAL ';
+    document.getElementById('clearMode').textContent=hardMode?'— HARD MODE —':'— NORMAL —';
     document.getElementById('clear').classList.remove('hide');
     state='clear';
   },1700);
@@ -1232,7 +1232,7 @@ function toggleSound(){
   document.getElementById('soundBtn').classList.toggle('muted',!snd.on);
 }
 
-/* ================= ?? ================= */
+/* ================= 更新 ================= */
 function update(rdt,t){
   const sp=Math.hypot(ball.vx,ball.vy);
   let tx,ty;
@@ -1259,7 +1259,7 @@ function update(rdt,t){
   landHint.classList.toggle('show',!!drag&&!canLaunch()&&state==='play');
 }
 
-/* ================= ?????? ================= */
+/* ================= メインループ ================= */
 let last=performance.now();
 function frame(now){
   const rdt=Math.min(.05,(now-last)/1000); last=now;
@@ -1273,7 +1273,7 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 
-/* ================= UI ?? ================= */
+/* ================= UI 接続 ================= */
 function startGame(hard){
   hardMode=hard;
   snd.init(); if(snd.ac&&snd.ac.state==='suspended')snd.ac.resume();
@@ -1282,12 +1282,12 @@ function startGame(hard){
   maxSec=0; showSection(SECTIONS[0]);
   firstLaunch=false;
   hintEl.innerHTML=hard
-    ?'???????? <b>?????</b>???????????  <b>?????????</b>'
-    :'???????? <b>?????</b>???????????';
+    ?'画面を押したまま <b>引っ張って</b>、離してボールを飛ばす — <b>空中発射はできない</b>'
+    :'画面を押したまま <b>引っ張って</b>、離してボールを飛ばす';
   hintEl.classList.add('show');
   landHint.textContent=hard
-    ?'??????  ??????????'
-    :'??????????  ??????????';
+    ?'ハードモード — 空中では発射できない'
+    :'空中発射の残数がない — 岩に触れると回復する';
 }
 document.getElementById('startBtn').addEventListener('click',()=>startGame(false));
 document.getElementById('hardBtn').addEventListener('click',()=>startGame(true));
